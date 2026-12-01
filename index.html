@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=38131dd2-c34a-45e0-ba52-13884300bc16
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Mixtape for You</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/reactive-css.min.js" defer=""></script>
+</head>
+<body class="password-locked">
+  <section class="password-gate" role="dialog" aria-modal="true" aria-labelledby="password-title">
+    <form class="password-card" id="password-form">
+      <h1 id="password-title">A little surprise for you</h1>
+      <p>Enter the password to open this page.</p>
+      <label for="site-password">Password</label>
+      <input id="site-password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button type="submit">Open page</button>
+      <p class="password-error" id="password-error" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <script>
+    // Replace this value with the password you want to share.
+    const ACCESS_PASSWORD = "loveyouanshu";
+    const passwordForm = document.querySelector("#password-form");
+    const passwordInput = document.querySelector("#site-password");
+    const passwordError = document.querySelector("#password-error");
+
+    passwordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (passwordInput.value !== ACCESS_PASSWORD) {
+        passwordError.textContent = "That password doesn't match. Please try again.";
+        passwordInput.select();
+        return;
+      }
+
+      document.body.classList.remove("password-locked");
+      document.querySelector(".password-gate").hidden = true;
+    });
+  </script>
+  <main class="library v2" style="--last: 4">
+    <!-- The room: one blurred, tinted copy of each cover, the chosen one showing. -->
+    <div class="backdrops" aria-hidden="true">
+      <div style="--h: 12"></div><div style="--h: 70"></div>
+      <div style="--h: 175"></div><div style="--h: 40"></div><div style="--h: 95"></div>
+    </div>
+    <div class="love-particles" aria-hidden="true">
+      <span style="--x: 7%; --delay: -2s; --duration: 17s; --size: 20px; --drift: 18px">♥</span>
+      <span style="--x: 19%; --delay: -11s; --duration: 22s; --size: 14px; --drift: -16px">♥</span>
+      <span style="--x: 34%; --delay: -7s; --duration: 19s; --size: 24px; --drift: 12px">♥</span>
+      <span style="--x: 52%; --delay: -15s; --duration: 24s; --size: 16px; --drift: -20px">♥</span>
+      <span style="--x: 68%; --delay: -4s; --duration: 18s; --size: 22px; --drift: 15px">♥</span>
+      <span style="--x: 83%; --delay: -13s; --duration: 21s; --size: 15px; --drift: -13px">♥</span>
+      <span style="--x: 94%; --delay: -9s; --duration: 20s; --size: 25px; --drift: 17px">♥</span>
+    </div>
+    <svg class="streaks" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-100 330 C 300 230, 700 420, 1000 300 S 1500 200, 1700 280"></path><path d="M-100 420 C 400 360, 800 500, 1150 380 S 1500 330, 1700 360"></path><path d="M-100 250 C 350 300, 900 180, 1250 260 S 1550 300, 1700 230"></path></svg>
+
+    <header class="top">
+      <p class="brand"><i aria-hidden="true"></i>a little mixtape for you</p>
+      <p class="count"><b></b> / 5</p>
+    </header>
+
+    <!-- The shelf: spines to the left of the chosen case, covers fanned to the right. Arrow keys, a drag or a click on a
+         case move along it; Enter or a click on the chosen case opens it. -->
+    <section class="shelf" tabindex="0" aria-label="A little mixtape. Use the left and right arrows to browse, Enter to open a note, and Escape to go back.">
+      <ol class="cases">
+      <li class="case" style="--h: 12; --cover-photo: url('media/1.jpeg');">
+        <button class="pick" type="button" tabindex="-1" aria-label="The Way You Shine, a little melody for you"></button>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/1.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>The Way You Shine</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Red</p><p class="lyrics"><span class="lyric-word">32</span> <span class="lyric-word">Bore</span> <span class="lyric-word">Da</span> <span class="lyric-word">Brand</span> <span class="lyric-word">Malhotra</span> <span class="lyric-word">Aaa</span> <span class="lyric-word">Son</span><br><span class="lyric-word">Ekk</span> <span class="lyric-word">Hath</span> <span class="lyric-word">Tera</span> <span class="lyric-word">Hath</span> <span class="lyric-word">Dooja</span> <span class="lyric-word">Hatth</span> <span class="lyric-word">Hand</span> <span class="lyric-word">Gun</span><br><br><span class="lyric-word">Mainu</span> <span class="lyric-word">Red</span> <span class="lyric-word">‘ich</span> <span class="lyric-word">Lagdi</span> <span class="lyric-word">Aa</span> <span class="lyric-word">Red</span> <span class="lyric-word">Velvet</span><br><span class="lyric-word">Mainu</span> <span class="lyric-word">Zulfe</span> <span class="lyric-word">Di</span> <span class="lyric-word">Laat</span> <span class="lyric-word">Wangu</span> <span class="lyric-word">Kari</span> <span class="lyric-word">Jave</span> <span class="lyric-word">Hate</span></p></div>
+          </div>
+          <div class="spine"><b>The Way You Shine</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/1.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 70; --cover-photo: url('media/2.jpeg');">
+        <button class="pick" type="button" tabindex="-1" aria-label="My Favorite Hello, for the smile that brightens my day"></button>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/2.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>My Favorite Hello</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Khaas</p><p class="lyrics"><span class="lyric-word">Unki</span> <span class="lyric-word">tareef</span> <span class="lyric-word">mein</span> <span class="lyric-word">kahein</span> <span class="lyric-word">kya</span><br><span class="lyric-word">Alfaaz</span> <span class="lyric-word">hi</span> <span class="lyric-word">nahi</span> <span class="lyric-word">hain</span><br><span class="lyric-word">Jo</span> <span class="lyric-word">kuch</span> <span class="lyric-word">mera</span> <span class="lyric-word">hai</span> <span class="lyric-word">sab</span> <span class="lyric-word">kuch,</span> <span class="lyric-word">unka</span><br><span class="lyric-word">Unsay</span> <span class="lyric-word">zayada</span> <span class="lyric-word">kasam</span> <span class="lyric-word">se</span> <span class="lyric-word">humko</span><br><span class="lyric-word">Koi</span> <span class="lyric-word">khaas</span> <span class="lyric-word">hi</span> <span class="lyric-word">nahi</span> <span class="lyric-word">hai</span><br><span class="lyric-word">Khayaal</span> <span class="lyric-word">hai</span> <span class="lyric-word">bara,</span> <span class="lyric-word">unka</span></p></div>
+          </div>
+          <div class="spine"><b>My Favorite Hello</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/2.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 175; --cover-photo: url('media/3.jpeg');">
+        <button class="pick" type="button" tabindex="-1" aria-label="Ordinary Magic, for making every day brighter"></button>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/3.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>Ordinary Magic</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Jaadui</p><p class="lyrics"><span class="lyric-word">Ke</span> <span class="lyric-word">Tujhse</span> <span class="lyric-word">Hi</span> <span class="lyric-word">Jaadui</span> <span class="lyric-word">Jaadui</span> <span class="lyric-word">Jaadui</span> <span class="lyric-word">Jaadui</span><br><span class="lyric-word">Jaadui</span> <span class="lyric-word">Lage</span> <span class="lyric-word">Yeh</span> <span class="lyric-word">Zindagi</span><br><br><span class="lyric-word">Ke</span> <span class="lyric-word">Tujhse</span> <span class="lyric-word">Hi</span> <span class="lyric-word">Jaadui</span> <span class="lyric-word">Jaadui</span> <span class="lyric-word">Jaadui</span> <span class="lyric-word">Jaadui</span><br><span class="lyric-word">Jaadui</span> <span class="lyric-word">Lage</span> <span class="lyric-word">Yeh</span> <span class="lyric-word">Zindagi</span></p></div>
+          </div>
+          <div class="spine"><b>Ordinary Magic</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/3.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 40; --cover-photo: url('media/4.jpeg');">
+        <button class="pick" type="button" tabindex="-1" aria-label="Right Here, With You, for all the little moments"></button>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/4.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>Right Here, With You</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Aas Paas</p><p class="lyrics"><span class="lyric-word">Tere</span> <span class="lyric-word">Aas</span> <span class="lyric-word">Paas</span> <span class="lyric-word">Din</span> <span class="lyric-word">Saara</span><br><span class="lyric-word">Na</span> <span class="lyric-word">Jaana</span> <span class="lyric-word">Kab</span> <span class="lyric-word">Main</span> <span class="lyric-word">Dil</span> <span class="lyric-word">Haara</span><br><span class="lyric-word">Thoda</span> <span class="lyric-word">Sa</span> <span class="lyric-word">Tune</span> <span class="lyric-word">Behkaya</span><br><span class="lyric-word">Behlaya</span> <span class="lyric-word">Dil</span> <span class="lyric-word">Ko</span> <span class="lyric-word">Sehlaya</span></p></div>
+          </div>
+          <div class="spine"><b>Right Here, With You</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/4.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 95; --cover-photo: url('media/5.jpeg');">
+        <button class="pick" type="button" tabindex="-1" aria-label="Your Favorite Moment, for all the memories we make"></button>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/5.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>Your Favorite Moment</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">The Moment</p><p class="lyrics">Every little moment<br>Feels special with you<br>A memory I will keep<br>Close to my heart</p></div>
+          </div>
+          <div class="spine"><b>Your Favorite Moment</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/5.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      </ol>
+      <!-- The glossy floor: the same cases, mirrored about the floor line and fading out. -->
+      <div class="mirror" aria-hidden="true"><ol class="cases reflect">
+      <li class="case" style="--h: 12; --cover-photo: url('media/1.jpeg');">
+        <span class="pick" tabindex="-1" aria-label="The Way You Shine, a little melody for you"></span>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/1.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>The Way You Shine</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Red</p><p class="lyrics">32 Bore Da Brand Malhotra Aaa Son<br>Ekk Hath Tera Hath Dooja Hatth Hand Gun<br><br>Mainu Red ‘ich Lagdi Aa Red Velvet<br>Mainu Zulfe Di Laat Wangu Kari Jave Hate</p></div>
+          </div>
+          <div class="spine"><b>The Way You Shine</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/1.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 70; --cover-photo: url('media/2.jpeg');">
+        <span class="pick" tabindex="-1" aria-label="My Favorite Hello, for the smile that brightens my day"></span>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/2.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>My Favorite Hello</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Khaas</p><p class="lyrics">Unki tareef mein kahein kya<br>Alfaaz hi nahi hain<br>Jo kuch mera hai sab kuch, unka<br>Unsay zayada kasam se humko<br>Koi khaas hi nahi hai<br>Khayaal hai bara, unka</p></div>
+          </div>
+          <div class="spine"><b>My Favorite Hello</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/2.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 175; --cover-photo: url('media/3.jpeg');">
+        <span class="pick" tabindex="-1" aria-label="Ordinary Magic, for making every day brighter"></span>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/3.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>Ordinary Magic</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Jaadui</p><p class="lyrics">Ke Tujhse Hi Jaadui Jaadui Jaadui Jaadui<br>Jaadui Lage Yeh Zindagi<br><br>Ke Tujhse Hi Jaadui Jaadui Jaadui Jaadui<br>Jaadui Lage Yeh Zindagi</p></div>
+          </div>
+          <div class="spine"><b>Ordinary Magic</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/3.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 40; --cover-photo: url('media/4.jpeg');">
+        <span class="pick" tabindex="-1" aria-label="Right Here, With You, for all the little moments"></span>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/4.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>Right Here, With You</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">Aas Paas</p><p class="lyrics">Tere Aas Paas Din Saara<br>Na Jaana Kab Main Dil Haara<br>Thoda Sa Tune Behkaya<br>Behlaya Dil Ko Sehlaya</p></div>
+          </div>
+          <div class="spine"><b>Right Here, With You</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/4.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      <li class="case" style="--h: 95; --cover-photo: url('media/5.jpeg');">
+        <span class="pick" tabindex="-1" aria-label="Your Favorite Moment, for all the memories we make"></span>
+        <div class="box" aria-hidden="true">
+          <div class="cover">
+            <div class="out"><img src="media/5.jpeg" alt="" loading="eager"><i class="hinge"></i><p class="art"><b>Your Favorite Moment</b></p></div>
+            <div class="in lyrics-page"><p class="notes-title">The Moment</p><p class="lyrics">Every little moment<br>Feels special with you<br>A memory I will keep<br>Close to my heart</p></div>
+          </div>
+          <div class="spine"><b>Your Favorite Moment</b><span>2026</span></div>
+          <div class="edge"></div><div class="lid"></div><div class="base"></div>
+          <div class="tray"><div class="disc"><img src="media/5.jpeg" alt=""><i></i></div></div>
+        </div>
+      </li>
+      </ol></div>
+      <button class="open-hit" type="button" aria-label="Open this little note"></button>
+      <p class="hint" aria-hidden="true"><span class="label"><span class="on-hover">find a little note for you</span><span class="on-touch">tap a little note</span></span><svg viewBox="0 0 50 100"><path d="M2 98 C 1 60, 18 24, 48 3 M33 5 L49 2 L45 19"></path></svg></p>
+    </section>
+
+    <div class="titles" aria-live="polite">
+        <div><h2>The Way You Shine</h2><p>A little melody for you · 2026 · Soft &amp; sweet · 4 tracks</p></div>
+        <div><h2>My Favorite Hello</h2><p>For the smile that brightens my day · 2026 · Gentle moments · 4 tracks</p></div>
+        <div><h2>Ordinary Magic</h2><p>For making every day brighter · 2026 · Dreamy thoughts · 4 tracks</p></div>
+        <div><h2>Right Here, With You</h2><p>For all the little moments · 2026 · Warm &amp; easy · 4 tracks</p></div>
+        <div><h2>Your Favorite Moment</h2><p>For all the memories we make · 2026 · Happy moments · 4 tracks</p></div>
+    </div>
+
+    <div class="audio-samples" hidden="" aria-hidden="true">
+      <audio loop="" preload="none" src="media/red.mp3"></audio>
+      <audio loop="" preload="none" src="media/audio%204.mp3"></audio>
+      <audio loop="" preload="none" src="media/audio2.mp3"></audio>
+      <audio loop="" preload="none" src="media/audio3.mp3"></audio>
+      <audio loop="" preload="none" src="media/audio2.mp3"></audio>
+    </div>
+
+    <footer class="keys" aria-hidden="true">
+      <span><kbd>←</kbd><kbd>→</kbd> Find a note</span>
+      <span class="when-shut"><kbd>Enter</kbd> Read</span>
+      <span class="when-open"><kbd>Esc</kbd> Back</span>
+    </footer>
+    <button class="close" type="button" aria-label="Back to the mixtape">Back</button>
+  </main>
+ 
+  <div class="labels">
+    <span class="label-made">Built with <b>Reactive CSS</b></span>
+    <a class="label-link" href="https://reactivecss.com" target="_blank" rel="noopener">reactivecss.com ↗</a>
+  </div>
+  <div class="labels left">
+    <a class="label-x" href="https://x.com/troshkin_pavel" target="_blank" rel="noopener">𝕏 @troshkin_pavel</a>
+  </div>
+  <script>
+    const library = document.querySelector(".library");
+    const albums = Array.from(library.querySelectorAll(".shelf .cases:not(.reflect) > .case"));
+    const mirrorAlbums = Array.from(library.querySelectorAll(".mirror .cases.reflect > .case"));
+    const backdrops = Array.from(library.querySelectorAll(".backdrops > div"));
+    const players = Array.from(library.querySelectorAll(".audio-samples audio"));
+
+    if (albums.length !== players.length || albums.length !== mirrorAlbums.length || albums.length !== backdrops.length) {
+      throw new Error("Every album needs a player, reflection, and backdrop.");
+    }
+
+    const lyricsMarkup = albums[0].querySelector(".in").innerHTML;
+    const bookTwoLyricsMarkup = '<p class="notes-title">Khaas</p><p class="lyrics">Unki tareef mein kahein kya<br>Alfaaz hi nahi hain<br>Jo kuch mera hai sab kuch, unka<br>Unsay zayada kasam se humko<br>Koi khaas hi nahi hai<br>Khayaal hai bara, unka</p>';
+    const bookThreeLyricsMarkup = '<p class="notes-title">Jaadui</p><p class="lyrics">Ke Tujhse Hi Jaadui Jaadui Jaadui Jaadui<br>Jaadui Lage Yeh Zindagi<br><br>Ke Tujhse Hi Jaadui Jaadui Jaadui Jaadui<br>Jaadui Lage Yeh Zindagi</p>';
+    const bookFourLyricsMarkup = '<p class="notes-title">Aas Paas</p><p class="lyrics">Tere Aas Paas Din Saara<br>Na Jaana Kab Main Dil Haara<br>Thoda Sa Tune Behkaya<br>Behlaya Dil Ko Sehlaya</p>';
+    const bookFiveLyricsMarkup = '<p class="notes-title">The Moment</p><p class="lyrics">Every little moment<br>Feels special with you<br>A memory I will keep<br>Close to my heart</p>';
+    albums.forEach((album, index) => {
+      const page = album.querySelector(".in");
+      page.classList.add("lyrics-page");
+      if (index === 1) {
+        page.innerHTML = bookTwoLyricsMarkup;
+      } else if (index === 2) {
+        page.innerHTML = bookThreeLyricsMarkup;
+      } else if (index === 3) {
+        page.innerHTML = bookFourLyricsMarkup;
+      } else if (index === 4) {
+        page.innerHTML = bookFiveLyricsMarkup;
+      } else if (index > 0) {
+        page.innerHTML = lyricsMarkup;
+      }
+
+      const mirrorPage = mirrorAlbums[index].querySelector(".in");
+      mirrorPage.classList.add("lyrics-page");
+      mirrorPage.innerHTML = index === 1
+        ? bookTwoLyricsMarkup
+        : index === 2
+          ? bookThreeLyricsMarkup
+          : index === 3
+            ? bookFourLyricsMarkup
+            : index === 4
+              ? bookFiveLyricsMarkup
+              : lyricsMarkup;
+
+      const photo = album.querySelector(".out img").src;
+      const pagePhoto = `url("${photo}")`;
+      album.style.setProperty("--cover-photo", pagePhoto);
+      mirrorAlbums[index].style.setProperty("--cover-photo", pagePhoto);
+      backdrops[index].style.setProperty("--h", getComputedStyle(album).getPropertyValue("--h"));
+    });
+
+    function wrapLyricWords(lyricText) {
+      Array.from(lyricText.childNodes).forEach((node) => {
+        if (node.nodeType !== Node.TEXT_NODE) {
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        (node.textContent.match(/\r?\n|[^\S\r\n]+|[^\s]+/g) || []).forEach((part) => {
+          if (/^\r?\n$/.test(part)) {
+            fragment.append(document.createElement("br"));
+            return;
+          }
+
+          if (/^\s+$/.test(part)) {
+            fragment.append(document.createTextNode(part));
+            return;
+          }
+
+          const word = document.createElement("span");
+          word.className = "lyric-word";
+          word.textContent = part;
+          fragment.append(word);
+        });
+        node.replaceWith(fragment);
+      });
+      return Array.from(lyricText.querySelectorAll(".lyric-word"));
+    }
+
+    const lyricTexts = albums.map((album) => album.querySelector(".lyrics"));
+    const mirrorLyricTexts = mirrorAlbums.map((album) => album.querySelector(".lyrics"));
+    const lyricWords = lyricTexts.map(wrapLyricWords);
+    const mirrorLyricWords = mirrorLyricTexts.map(wrapLyricWords);
+    const lyricFrames = players.map(() => null);
+    const lyricTimings = players.map(() => []);
+    const lyricDurations = players.map(() => 0);
+
+    function buildLyricTimings(index) {
+      const duration = players[index].duration;
+      if (!Number.isFinite(duration) || duration <= 0) {
+        return;
+      }
+
+      const lines = [];
+      let line = [];
+      Array.from(lyricTexts[index].childNodes).forEach((node) => {
+        if (node.nodeName === "BR") {
+          lines.push(line);
+          line = [];
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains("lyric-word")) {
+          line.push(node);
+        }
+      });
+      lines.push(line);
+
+      const syllables = new Map();
+      const totalSyllables = lyricWords[index].reduce((total, word) => {
+        const vowelGroups = word.textContent.match(/[aeiouy]+/gi);
+        const weight = Math.max(1, vowelGroups ? vowelGroups.length : 1);
+        syllables.set(word, weight);
+        return total + weight;
+      }, 0);
+      if (totalSyllables === 0) {
+        return;
+      }
+
+      const leadIn = Math.min(0.3, duration * 0.03);
+      const tailOut = Math.min(0.2, duration * 0.02);
+      const pauses = lines.slice(0, -1).map((currentLine, lineIndex) =>
+        currentLine.length === 0 || lines[lineIndex + 1].length === 0
+          ? Math.min(0.36, duration * 0.04)
+          : Math.min(0.12, duration * 0.012)
+      );
+      const pauseDuration = pauses.reduce((total, pause) => total + pause, 0);
+      const speakingDuration = Math.max(0, duration - leadIn - tailOut - pauseDuration);
+      const secondsPerSyllable = speakingDuration / totalSyllables;
+      const timings = new Map();
+      let cursor = leadIn;
+
+      lines.forEach((lineWords, lineIndex) => {
+        lineWords.forEach((word) => {
+          const start = cursor;
+          cursor += secondsPerSyllable * syllables.get(word);
+          timings.set(word, { start, end: cursor });
+        });
+        if (lineIndex < pauses.length) {
+          cursor += pauses[lineIndex];
+        }
+      });
+
+      lyricTimings[index] = lyricWords[index].map((word) => timings.get(word));
+      lyricDurations[index] = duration;
+    }
+
+    function syncLyrics(index) {
+      const player = players[index];
+      const words = lyricWords[index];
+      if (!Number.isFinite(player.duration) || player.duration <= 0 || words.length === 0) {
+        return;
+      }
+
+      if (lyricDurations[index] !== player.duration) {
+        buildLyricTimings(index);
+      }
+
+      lyricWords[index].forEach((word, wordIndex) => {
+        const timing = lyricTimings[index][wordIndex];
+        const isCurrent = timing && player.currentTime >= timing.start && player.currentTime < timing.end;
+        word.classList.toggle("is-spoken", Boolean(timing && player.currentTime >= timing.start));
+        word.classList.toggle("is-current", Boolean(isCurrent));
+      });
+      mirrorLyricWords[index].forEach((word, wordIndex) => {
+        const timing = lyricTimings[index][wordIndex];
+        const isCurrent = timing && player.currentTime >= timing.start && player.currentTime < timing.end;
+        word.classList.toggle("is-spoken", Boolean(timing && player.currentTime >= timing.start));
+        word.classList.toggle("is-current", Boolean(isCurrent));
+      });
+    }
+
+    function updateLyricsWhilePlaying(index) {
+      const player = players[index];
+      syncLyrics(index);
+      if (!player.paused) {
+        lyricFrames[index] = requestAnimationFrame(() => updateLyricsWhilePlaying(index));
+      } else {
+        lyricFrames[index] = null;
+      }
+    }
+
+    function resetLyrics(index) {
+      [...lyricWords[index], ...mirrorLyricWords[index]].forEach((word) => {
+        word.classList.remove("is-spoken", "is-current");
+      });
+    }
+
+    players.forEach((player, index) => {
+      player.loop = true;
+      player.addEventListener("timeupdate", () => syncLyrics(index));
+      player.addEventListener("seeked", () => syncLyrics(index));
+      player.addEventListener("play", () => {
+        if (lyricFrames[index] === null) {
+          updateLyricsWhilePlaying(index);
+        }
+      });
+      player.addEventListener("pause", () => {
+        if (lyricFrames[index] !== null) {
+          cancelAnimationFrame(lyricFrames[index]);
+          lyricFrames[index] = null;
+        }
+      });
+    });
+
+    function stopAllSamples() {
+      players.forEach((player, index) => {
+        player.pause();
+        player.currentTime = 0;
+        resetLyrics(index);
+      });
+    }
+
+    function playSample(index) {
+      const selectedPlayer = players[index];
+      players.forEach((player, playerIndex) => {
+        if (player !== selectedPlayer) {
+          player.pause();
+          player.currentTime = 0;
+          resetLyrics(playerIndex);
+        }
+      });
+      resetLyrics(index);
+      selectedPlayer.loop = true;
+      selectedPlayer.currentTime = 0;
+      selectedPlayer.play().catch((error) => {
+        console.error("Could not play the album audio sample.", error);
+      });
+    }
+
+    let isOpen = false;
+
+    library.querySelector(".open-hit").addEventListener("click", () => {
+      isOpen = !isOpen;
+      const selected = Number.parseInt(getComputedStyle(library).getPropertyValue("--sel"), 10);
+      if (!Number.isInteger(selected) || selected < 0 || selected >= players.length) {
+        throw new Error("Could not determine the selected album audio sample.");
+      }
+      if (isOpen) {
+        playSample(selected);
+      } else {
+        stopAllSamples();
+      }
+    });
+
+    library.querySelector(".close").addEventListener("click", () => {
+      isOpen = false;
+      stopAllSamples();
+    });
+    library.querySelector(".shelf").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        isOpen = !isOpen;
+        if (!isOpen) {
+          stopAllSamples();
+        } else {
+          const selected = Number.parseInt(getComputedStyle(library).getPropertyValue("--sel"), 10);
+          playSample(selected);
+        }
+      } else if (event.key === "Escape") {
+        isOpen = false;
+        stopAllSamples();
+      }
+    });
+  </script>
+
+
+<script async="" src="js/hud.js" data-nf-variant="public" data-netlify-site-id="38131dd2-c34a-45e0-ba52-13884300bc16" data-app-host="app.netlify.com" data-account-tier="free"></script>
+</body></html>
